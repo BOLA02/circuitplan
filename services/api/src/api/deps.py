@@ -1,9 +1,9 @@
 """API dependencies."""
 
 from fastapi import Depends
+from sqlalchemy.orm import Session
 
 from api.db.session import get_db
-from sqlalchemy.orm import Session
 
 
 def get_db_session() -> Session:

@@ -1,8 +1,7 @@
 """Readiness endpoint — dependency readiness including PostgreSQL."""
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter
 from sqlalchemy import text
-from sqlalchemy.orm import Session
 
 from api.api.deps import DbSession
 from api.core.error import http_error
@@ -18,7 +17,7 @@ def ready(db: DbSession) -> dict:
     """
     try:
         db.execute(text("SELECT 1"))
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise http_error(
             status_code=503,
             code="database_unavailable",

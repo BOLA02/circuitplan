@@ -1,5 +1,6 @@
 """Tests for the /ready endpoint."""
 
+
 def test_ready(client):
     """Readiness endpoint should return 200 if PostgreSQL is reachable, 503 otherwise."""
     response = client.get("/ready")

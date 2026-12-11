@@ -9,4 +9,3 @@ class Base(DeclarativeBase):
     No engineering domain models are defined in Phase 2.
     This baseline exists to establish Alembic migration support.
     """
-    pass

@@ -1,5 +1,6 @@
 """Tests for the /health endpoint."""
 
+
 def test_health(client):
     """Health endpoint should return 200 with service info."""
     response = client.get("/health")
