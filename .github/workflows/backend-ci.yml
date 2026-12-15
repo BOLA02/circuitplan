@@ -1,0 +1,62 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: circuitplan
+          POSTGRES_PASSWORD: circuitplan
+          POSTGRES_DB: circuitplan
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U circuitplan -d circuitplan"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Sync dependencies
+        run: |
+          cd services/api
+          uv sync
+
+      - name: Run Ruff check
+        run: |
+          cd services/api
+          uv run ruff check .
+
+      - name: Run Ruff format check
+        run: |
+          cd services/api
+          uv run ruff format --check .
+
+      - name: Run mypy
+        run: |
+          cd services/api
+          uv run mypy src/
+
+      - name: Run pytest
+        env:
+          DATABASE_URL: postgresql+psycopg://circuitplan:circuitplan@localhost:5432/circuitplan
+        run: |
+          cd services/api
+          uv run pytest

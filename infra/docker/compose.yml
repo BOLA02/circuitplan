@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: circuitplan-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-circuitplan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-circuitplan}
+      POSTGRES_DB: ${POSTGRES_DB:-circuitplan}
+    volumes:
+      - circuitplan_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-circuitplan} -d ${POSTGRES_DB:-circuitplan}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  circuitplan_postgres_data:
